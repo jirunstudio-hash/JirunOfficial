@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0814">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>JIRUN OFFICIAL</title>
+
+  <link rel="icon" type="image/jpeg" href="https://e.top4top.io/p_4007l76je0.jpg">
+  <link rel="apple-touch-icon" href="https://e.top4top.io/p_4007l76je0.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="aurora-wrap"><div class="aurora"></div></div>
+  <div class="noise"></div>
+
+  <!-- Floating Pill Navbar -->
+  <div class="nav-shell">
+    <header class="navbar">
+      <a href="#beranda" class="brand">
+        <img src="https://e.top4top.io/p_4007l76je0.jpg" alt="Logo JIRUN OFFICIAL">
+        <span>JIRUN OFFICIAL</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#beranda">Beranda</a>
+        <a href="#layanan">Layanan</a>
+        <a href="#keunggulan">Keunggulan</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-pill">
+        <span class="live-indicator"></span>
+        <span>Aktif</span>
+      </div>
+    </header>
+  </div>
+
+  <main class="container">
+    <!-- Hero -->
+    <section id="beranda" class="hero">
+      <div class="hero-badge">
+        <span class="hero-badge-dot">NEW</span>
+        <span>Portal Resmi JIRUN OFFICIAL</span>
+      </div>
+
+      <div class="hero-logo-box">
+        <img src="https://e.top4top.io/p_4007l76je0.jpg" alt="Logo JIRUN OFFICIAL">
+      </div>
+
+      <h1>Akses Lebih Simpel.<br>Tampilan Lebih Menyala.</h1>
+      <p>Satu halaman bersih, modern, dan penuh energi untuk langsung membuka layanan utama pilihan Anda di browser maupun APK.</p>
+
+      <div class="launcher-box">
+        <div class="launcher-label">
+          <span>Mau buka layanan mana hari ini?</span>
+          <span class="launcher-count" id="jumlah-layanan">0 Layanan</span>
+        </div>
+        <div class="launcher-actions" id="launcher-container"></div>
+      </div>
+    </section>
+
+    <!-- Bento Layanan -->
+    <section id="layanan">
+      <div class="section-header">
+        <h2>Layanan Utama</h2>
+        <p>Tampilan modern dengan warna kontras tinggi agar setiap menu mudah dikenali dan nyaman ditekan.</p>
+      </div>
+      <div class="bento-access" id="cards-container"></div>
+    </section>
+
+    <!-- Feature Strip -->
+    <section id="keunggulan">
+      <div class="features">
+        <div class="feature">
+          <h4>Warna Lebih Hidup</h4>
+          <p>Gradasi neon lembut dan kontras tajam yang membuat aplikasi langsung menonjol.</p>
+        </div>
+        <div class="feature">
+          <h4>Siap untuk APK</h4>
+          <p>Ukuran tombol ergonomis, navigasi bawah melayang, dan mendukung area aman layar ponsel.</p>
+        </div>
+        <div class="feature">
+          <h4>Super Mudah Diubah</h4>
+          <p>Cukup edit satu daftar di file <code>app.js</code> untuk menambah link sebanyak apa pun.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="section-header">
+        <h2>Pertanyaan Umum</h2>
+        <p>Panduan singkat penggunaan dan pengelolaan portal.</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Bagaimana cara menambah link baru?</summary>
+          <div class="faq-body">
+            Buka file <code>app.js</code> di GitHub, lalu tambahkan blok baru di dalam <code>DAFTAR_LAYANAN</code>. Tombol, kartu, dan jumlah layanan otomatis bertambah.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Apakah warna tombolnya bisa diganti?</summary>
+          <div class="faq-body">
+            Bisa! Pada bagian <code>warna</code> di setiap item, pilih salah satu dari <code>"pink"</code>, <code>"cyan"</code>, atau <code>"emerald"</code>.
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      &copy; 2026 JIRUN OFFICIAL &middot; All rights reserved.
+    </footer>
+  </main>
+
+  <!-- Floating Pill Dock (Mobile / APK) -->
+  <div class="dock-wrap">
+    <nav class="dock" aria-label="Navigasi Aplikasi">
+      <a href="#beranda" class="active">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Beranda</span>
+      </a>
+      <a href="#layanan">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+        </svg>
+        <span>Layanan</span>
+      </a>
+      <a href="#keunggulan">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        </svg>
+        <span>Fitur</span>
+      </a>
+      <a href="#faq">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <span>FAQ</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Pesan Peringatan Proteksi (muncul otomatis jika diblokir) -->
+  <div id="block-overlay" class="block-overlay" hidden>
+    <div class="block-card">
+      <div class="block-icon">!</div>
+      <h2>Website yang kamu curi diblokir</h2>
+      <p>Akses atau penyalinan kode halaman ini tidak diizinkan.</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
