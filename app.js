@@ -18,7 +18,7 @@ const ALLOWED_DOMAINS = [
 const DAFTAR_LAYANAN = [
   {
     nama: "Akses JIRUN KOMAL",
-    url: "https://contoh-komal.com",
+    url: "https://www-jirunkomal.vercel.app/login.html",
     label: "Utama",
     deskripsi: "Masuk ke halaman utama JIRUN KOMAL dengan navigasi modern, ringan, dan nyaman di berbagai ukuran layar.",
     warna: "pink",
@@ -26,7 +26,7 @@ const DAFTAR_LAYANAN = [
   },
   {
     nama: "Akses JIRUN LIVE",
-    url: "https://contoh-live.com",
+    url: "https://www-jirunlive.vercel.app/",
     label: "Live",
     deskripsi: "Buka ruang JIRUN LIVE dengan tampilan fokus, kontras jelas, dan pengalaman mulus saat dijalankan di aplikasi.",
     warna: "cyan",
