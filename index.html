@@ -743,9 +743,9 @@ footer {
 .dock {
   pointer-events: auto;
   width: 100%;
-  max-width: 440px;
+  max-width: 280px;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 5px;
   padding: 6px;
   border-radius: 8px;
@@ -1130,6 +1130,637 @@ code {
   .social-grid { grid-template-columns: repeat(3, 1fr); }
   .features { grid-template-columns: repeat(3, 1fr); }
 }
+  
+/* ================= COMPACT PORTAL (HANYA LINK & SOSMED) ================= */
+body { padding-bottom: 36px; }
+.nav-links { display: none !important; }
+.dock-wrap { display: none !important; }
+.compact-hero {
+  text-align: center;
+  padding: 28px 0 18px;
+}
+.compact-hero .hero-logo-box {
+  width: 82px;
+  height: 82px;
+  margin: 0 auto 12px;
+}
+.compact-hero h1 {
+  font-family: var(--font-comic);
+  font-size: clamp(2rem, 6vw, 2.75rem);
+  letter-spacing: 1.5px;
+  line-height: 1.05;
+  color: var(--ink);
+  text-shadow: 3px 3px 0 var(--yellow);
+  margin-bottom: 4px;
+}
+.compact-hero .hero-sub {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--muted);
+}
+.launcher-box {
+  margin-top: 16px;
+}
+#sosmed {
+  margin-top: 28px;
+}
+.compact-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  margin-bottom: 14px;
+  background: var(--red);
+  color: #ffffff;
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  font-family: var(--font-comic);
+  font-size: 1.25rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transform: rotate(-1deg);
+}
+
+  
+/* ================= SINGLE-SCREEN NO-SCROLL (DESKTOP) ================= */
+.container {
+  max-width: 960px;
+  padding: 0 18px;
+}
+.nav-shell {
+  padding: 8px 16px 0;
+}
+.navbar {
+  padding: 6px 14px;
+}
+.compact-hero {
+  text-align: center;
+  padding: 6px 0 4px;
+}
+.compact-hero .hero-logo-box {
+  width: 82px;
+  height: 82px;
+  margin: 0 auto 12px;
+}
+.compact-hero h1 {
+  font-size: clamp(2rem, 5.5vw, 2.7rem);
+  margin-bottom: 4px;
+}
+.compact-hero .hero-sub {
+  font-size: 0.78rem;
+}
+.launcher-box {
+  margin-top: 22px;
+  padding: 28px 20px 20px;
+}
+.launcher-label {
+  margin-bottom: 8px;
+}
+.launch-btn {
+  padding: 14px 18px;
+  font-size: 0.98rem;
+}
+#sosmed {
+  margin-top: 14px;
+}
+.social-grid {
+  gap: 10px;
+}
+.social-card {
+  gap: 6px;
+  padding: 10px 12px;
+}
+.social-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+}
+.social-meta h3 {
+  font-size: 1.25rem;
+}
+.social-handle {
+  font-size: 0.68rem;
+  padding: 1px 6px;
+}
+.social-card p {
+  font-size: 0.78rem;
+  line-height: 1.32;
+}
+.social-cta {
+  padding: 6px 10px;
+  font-size: 0.74rem;
+}
+footer {
+  margin-top: 8px;
+  padding: 6px 0 8px;
+  font-size: 0.74rem;
+}
+@media (min-width: 720px) {
+  html, body {
+    height: 100vh;
+    overflow: hidden;
+  }
+  body {
+    padding-bottom: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  main.container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-bottom: 8px;
+  }
+  .launcher-actions {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .social-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+}
+
+  
+/* Centering polish after navbar removal */
+main.container {
+  padding-top: 32px;
+  padding-bottom: 16px;
+}
+.compact-hero {
+  padding: 0;
+}
+.launcher-box {
+  margin-top: 0;
+}
+
+  
+/* ================= SHONEN MANGA DELUXE UPGRADE ================= */
+body {
+  background-color: #fbf5e6;
+  background-image:
+    radial-gradient(#111111 1.35px, transparent 1.35px),
+    radial-gradient(#111111 1.35px, transparent 1.35px);
+  background-size: 18px 18px;
+  background-position: 0 0, 9px 9px;
+}
+
+/* Soft cream radial vignette so halftone dots pop strongly at the corners like real manga paper */
+.halftone-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 1 !important;
+  background: radial-gradient(circle at 50% 50%, rgba(251, 245, 230, 0.92) 0%, rgba(251, 245, 230, 0.82) 38%, rgba(251, 245, 230, 0.18) 100%);
+}
+
+/* Dramatic radiating manga speedlines (shuchusen) around edges */
+.speedlines-bg {
+  position: fixed;
+  inset: -35%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 1 !important;
+  background: repeating-conic-gradient(
+    from 0deg at 50% 50%,
+    rgba(17, 17, 17, 0.085) 0deg 0.9deg,
+    transparent 0.9deg 6.5deg
+  );
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 0%, transparent 32%, #000000 68%);
+  mask-image: radial-gradient(circle at 50% 50%, transparent 0%, transparent 32%, #000000 68%);
+}
+
+/* Classic subtle comic panel decorative frame bars in outer corners */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  z-index: 1;
+}
+body::before {
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  border: 3px solid #111111;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 3px rgba(255, 222, 89, 0.55);
+}
+body::after {
+  content: "ドドン!";
+  bottom: 24px;
+  right: 28px;
+  font-family: var(--font-comic);
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: rgba(17, 17, 17, 0.14);
+  transform: rotate(-8deg);
+}
+
+main.container {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+  padding: 28px 20px;
+}
+
+/* Stacked comic panel backing card */
+.launcher-box {
+  position: relative;
+  background: #fffdf7;
+  border: 4px solid #111111;
+  border-radius: 8px;
+  padding: 36px 26px 26px;
+  box-shadow:
+    10px 10px 0 #111111,
+    10px 10px 0 3px #ffde59,
+    16px 16px 0 #111111;
+}
+
+/* Subtle Ben-Day tint inside top strip of panel */
+.launcher-box::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-bottom: 3px solid #111111;
+  border-radius: 4px 4px 0 0;
+  box-shadow: none;
+  transform: none !important;
+  z-index: 1;
+  background: repeating-linear-gradient(
+    -45deg,
+    #ffde59,
+    #ffde59 10px,
+    #111111 10px,
+    #111111 16px
+  );
+}
+
+.launcher-box::before {
+  z-index: 3;
+  top: -18px;
+  left: 22px;
+  font-size: 1.15rem;
+  padding: 4px 14px;
+  border: 3.5px solid #111111;
+  box-shadow: 4px 4px 0 #111111;
+  transform: rotate(-2.5deg);
+}
+
+.launcher-label {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #111111;
+  font-family: var(--font-comic);
+  font-size: 1.6rem;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #111111;
+  text-shadow: 2px 2px 0 #ffde59;
+}
+
+.launcher-count {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  background: #111111;
+  color: #ffde59;
+  border: 2.5px solid #111111;
+  box-shadow: 3px 3px 0 #ff3131;
+  text-shadow: none;
+  letter-spacing: 0.4px;
+  transform: rotate(2deg);
+}
+
+.launcher-actions {
+  position: relative;
+  z-index: 2;
+  gap: 14px;
+}
+
+.launch-btn {
+  position: relative;
+  overflow: hidden;
+  padding: 16px 20px;
+  border-radius: 7px;
+  border: 3.5px solid #111111;
+  box-shadow: 6px 6px 0 #111111;
+  font-family: var(--font-comic);
+  font-size: 1.32rem;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.14s ease;
+}
+
+.launch-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(115deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.42s ease;
+  pointer-events: none;
+}
+
+.launch-btn:hover {
+  transform: translate(-3px, -3px) rotate(-0.6deg);
+  box-shadow: 9px 9px 0 #111111;
+}
+
+.launch-btn:hover::after {
+  left: 125%;
+}
+
+.launch-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 #111111;
+}
+
+.launch-btn.theme-pink {
+  background: linear-gradient(135deg, #ff3131 0%, #ff1e56 100%);
+  color: #ffffff;
+}
+
+.launch-btn.theme-cyan {
+  background: linear-gradient(135deg, #00c2ff 0%, #00a2ff 100%);
+  color: #111111;
+}
+
+.launch-btn.theme-emerald {
+  background: linear-gradient(135deg, #00d07a 0%, #00b86b 100%);
+  color: #ffffff;
+}
+
+  
+/* ================= COLLECTOR'S EDITION MANGA UPGRADE ================= */
+body {
+  background-color: #fbf4e0;
+  background-image:
+    radial-gradient(rgba(17, 17, 17, 0.22) 1.5px, transparent 1.5px),
+    radial-gradient(rgba(255, 49, 49, 0.14) 1.4px, transparent 1.4px);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+}
+
+/* Corner color halftone sweeps (classic manga cover print) */
+.halftone-bg {
+  background:
+    radial-gradient(circle at 0% 0%, rgba(255, 222, 89, 0.42) 0%, transparent 42%),
+    radial-gradient(circle at 100% 100%, rgba(0, 194, 255, 0.28) 0%, transparent 44%),
+    radial-gradient(circle at 100% 0%, rgba(255, 49, 49, 0.18) 0%, transparent 32%),
+    radial-gradient(circle at 50% 50%, rgba(251, 244, 224, 0.94) 0%, rgba(251, 244, 224, 0.72) 48%, rgba(251, 244, 224, 0.12) 100%);
+}
+
+/* Sharper shuchusen speedlines */
+.speedlines-bg {
+  background: repeating-conic-gradient(
+    from 0deg at 50% 50%,
+    rgba(17, 17, 17, 0.11) 0deg 0.75deg,
+    transparent 0.75deg 5.5deg
+  );
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 0%, transparent 28%, #000000 66%);
+  mask-image: radial-gradient(circle at 50% 50%, transparent 0%, transparent 28%, #000000 66%);
+}
+
+/* Outer print registration manga border */
+body::before {
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  border: 3.5px solid #111111;
+  box-shadow: inset 0 0 0 4px #ffde59, inset 0 0 0 7px #111111;
+}
+
+/* Top-left and bottom-right subtle Japanese SFX */
+body::after {
+  content: "ドドン!";
+  bottom: 26px;
+  right: 32px;
+  font-size: 2.35rem;
+  color: rgba(17, 17, 17, 0.16);
+  text-shadow: 2px 2px 0 rgba(255, 222, 89, 0.5);
+}
+
+main.container {
+  max-width: 860px;
+  padding: 36px 24px;
+}
+
+/* Stacked 3D comic card wrapper */
+.manga-stack {
+  position: relative;
+  width: 100%;
+}
+
+.manga-back-layer {
+  position: absolute;
+  inset: 6px -6px -6px 6px;
+  background: #00c2ff;
+  border: 4px solid #111111;
+  border-radius: 9px;
+  transform: rotate(-1.6deg);
+  box-shadow: 8px 8px 0 #111111;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Classic red comic starburst sticker */
+.manga-starburst {
+  position: absolute;
+  top: -22px;
+  right: -12px;
+  z-index: 5;
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  background: #ff3131;
+  color: #ffde59;
+  font-family: var(--font-comic);
+  font-size: 1.05rem;
+  letter-spacing: 1px;
+  border: 3.5px solid #111111;
+  border-radius: 50%;
+  box-shadow: 4px 4px 0 #111111;
+  transform: rotate(12deg);
+  pointer-events: none;
+  animation: burstPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes burstPulse {
+  0%, 100% { transform: rotate(12deg) scale(1); }
+  50% { transform: rotate(15deg) scale(1.07); }
+}
+
+.launcher-box {
+  position: relative;
+  z-index: 2;
+  background: #fffdf7;
+  border: 4px solid #111111;
+  border-radius: 8px;
+  padding: 38px 28px 28px;
+  box-shadow:
+    8px 8px 0 #111111,
+    13px 13px 0 #ffde59,
+    17px 17px 0 #111111;
+}
+
+.launcher-label {
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 3.5px solid #111111;
+  font-size: 1.85rem;
+  letter-spacing: 1.5px;
+  text-shadow: 2.5px 2.5px 0 #ffde59;
+}
+
+.launcher-count {
+  margin-right: 36px;
+  font-size: 0.78rem;
+  padding: 5px 11px;
+  background: #111111;
+  color: #ffde59;
+  box-shadow: 3px 3px 0 #ff3131;
+}
+
+.launcher-actions {
+  gap: 16px;
+}
+
+/* Punchy arcade-manga buttons with icon badge */
+.launch-btn {
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 3.5px solid #111111;
+  box-shadow: 6px 6px 0 #111111;
+  font-size: 1.16rem;
+  letter-spacing: 0.9px;
+  white-space: nowrap;
+  gap: 12px;
+  transition: transform 0.14s cubic-bezier(0.2, 0.9, 0.25, 1), box-shadow 0.14s ease;
+}
+
+.launch-btn .launch-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.launch-btn .launch-left > svg {
+  width: 34px;
+  height: 34px;
+  padding: 6px;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #111111;
+  border: 2.5px solid #111111;
+  box-shadow: 2.5px 2.5px 0 #111111;
+  flex-shrink: 0;
+}
+
+.launch-btn > svg:last-child {
+  width: 28px;
+  height: 28px;
+  padding: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: #111111;
+  border: 2px solid #111111;
+  flex-shrink: 0;
+  transition: transform 0.14s ease;
+}
+
+.launch-btn:hover {
+  transform: translate(-3px, -4px) scale(1.015) rotate(-0.5deg);
+  box-shadow: 10px 10px 0 #111111;
+}
+
+.launch-btn:hover > svg:last-child {
+  transform: translateX(3px);
+}
+
+.launch-btn:active {
+  transform: translate(3px, 3px) scale(0.99);
+  box-shadow: 2px 2px 0 #111111;
+}
+
+.launch-btn.theme-pink {
+  background: linear-gradient(135deg, #ff3838 0%, #ff1e56 100%);
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #111111;
+}
+
+.launch-btn.theme-cyan {
+  background: linear-gradient(135deg, #00d2ff 0%, #00a8ff 100%);
+  color: #111111;
+  text-shadow: 1.5px 1.5px 0 #ffffff;
+}
+
+.launch-btn.theme-emerald {
+  background: linear-gradient(135deg, #00e081 0%, #00b86b 100%);
+  color: #111111;
+  text-shadow: 1.5px 1.5px 0 #ffffff;
+}
+
+@media (max-width: 520px) {
+  .manga-starburst {
+    width: 50px;
+    height: 50px;
+    font-size: 0.9rem;
+    top: -18px;
+    right: -6px;
+  }
+  .launcher-count {
+    margin-right: 0;
+  }
+  .launcher-box {
+    padding: 34px 16px 20px;
+  }
+  .launch-btn {
+    font-size: 1.18rem;
+  }
+}
+
+  
+/* Reverted to clean shonen manga without tilted blue backing box */
+.manga-back-layer,
+.manga-starburst {
+  display: none !important;
+}
+.launcher-count {
+  margin-right: 0 !important;
+}
+body {
+  background-color: #fbf5e6;
+  background-image:
+    radial-gradient(#111111 1.35px, transparent 1.35px),
+    radial-gradient(#111111 1.35px, transparent 1.35px);
+  background-size: 18px 18px;
+  background-position: 0 0, 9px 9px;
+}
+.halftone-bg {
+  background: radial-gradient(circle at 50% 50%, rgba(251, 245, 230, 0.92) 0%, rgba(251, 245, 230, 0.82) 38%, rgba(251, 245, 230, 0.18) 100%);
+}
+body::before {
+  box-shadow: inset 0 0 0 3px rgba(255, 222, 89, 0.55);
+}
+
   </style>
 </head>
 <body>
@@ -1150,273 +1781,35 @@ code {
   <div class="halftone-bg" aria-hidden="true"></div>
   <div class="speedlines-bg" aria-hidden="true"></div>
 
-  <!-- Navbar Komik -->
-  <div class="nav-shell">
-    <header class="navbar">
-      <a href="#beranda" class="brand">
-        <img
-          src="https://wsrv.nl/?url=https%3A%2F%2Fcdn.imagetourls.com%2Fuploads%2FtyImg%2FKq5zCEYZ.jpg&w=128&h=128&fit=cover&mask=circle&output=png"
-          alt="Logo JIRUN OFFICIAL"
-          loading="eager"
-          decoding="sync"
-          fetchpriority="high"
-          onerror="if(!this.dataset.fb){this.dataset.fb='1';var d='https://cdn.imagetourls.com/uploads/tyImg/Kq5zCEYZ.jpg';this.src=d;var f=document.getElementById('favicon');if(f){f.type='image/jpeg';f.href=d;}}">
-        <span>JIRUN OFFICIAL</span>
-      </a>
-
-      <nav class="nav-links" aria-label="Menu Utama">
-        <a href="#beranda">Beranda</a>
-        <a href="#layanan">Layanan</a>
-        <a href="#sosmed">Sosmed</a>
-        <a href="#keunggulan">Fitur</a>
-        <a href="#faq">FAQ</a>
-      </nav>
-
-      <div class="nav-pill">
-        <span class="live-indicator"></span>
-        <span>Aktif</span>
-      </div>
-    </header>
-  </div>
-
   <main class="container">
-    <!-- Hero Manga Cover -->
-    <section id="beranda" class="hero">
-      <div class="hero-badge">
-        <span class="hero-badge-dot">RESMI!</span>
-        <span>Portal Utama JIRUN OFFICIAL</span>
-      </div>
+    <!-- Logo + Link Tujuan -->
+    <section class="compact-hero">
 
-      <div class="hero-logo-box">
-        <img
-          src="https://wsrv.nl/?url=https%3A%2F%2Fcdn.imagetourls.com%2Fuploads%2FtyImg%2FKq5zCEYZ.jpg&w=128&h=128&fit=cover&mask=circle&output=png"
-          alt="Logo JIRUN OFFICIAL"
-          loading="eager"
-          decoding="sync"
-          fetchpriority="high"
-          onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://cdn.imagetourls.com/uploads/tyImg/Kq5zCEYZ.jpg';}">
-      </div>
 
-      <h1>Akses Lebih Simpel.<br><span>Tampilan Lebih Menyala!</span></h1>
-      <p class="hero-bubble">Satu halaman bersih bergaya manga yang terlindungi penuh. Semua link website tujuan dan akun social media resmi <strong>@jirunofficial</strong> terkumpul di sini.</p>
-
-      <div class="launcher-box">
+      <div class="manga-stack"><div class="launcher-box">
         <div class="launcher-label">
-          <span>Mau buka layanan mana hari ini?</span>
-          <span class="launcher-count" id="jumlah-layanan">0 Layanan</span>
+          <span>Link Tujuan</span>
+          <span class="launcher-count" id="jumlah-layanan">2 Link</span>
         </div>
-        <div class="launcher-actions" id="launcher-container"></div>
-      </div>
-    </section>
-
-    <!-- Bento Layanan -->
-    <section id="layanan">
-      <div class="section-header">
-        <span class="section-ribbon">CH.01 · LINK TUJUAN</span>
-        <h2>Layanan Utama</h2>
-        <p>Semua link website tujuan diatur terpusat lewat <code>app.js</code> dengan tampilan kontras tinggi yang nyaman ditekan.</p>
-      </div>
-      <div class="bento-access" id="cards-container"></div>
-    </section>
-
-    <!-- Social Media Resmi -->
-    <section id="sosmed">
-      <div class="section-header">
-        <span class="section-ribbon social">CH.02 · SOCIAL MEDIA</span>
-        <h2>Akun Resmi JIRUN OFFICIAL</h2>
-        <p>Ikuti semua akun social media resmi <strong>@jirunofficial</strong> untuk info update, jadwal, dan pengumuman terbaru.</p>
-      </div>
-      <div class="social-grid" id="social-container">
-        <a href="https://www.tiktok.com/@jirunofficial" target="_blank" rel="noopener noreferrer" class="social-card plat-tiktok">
-          <div class="social-head">
-            <div class="social-icon">
-              <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#010101"/><g transform="translate(10,9) scale(1.18)"><path transform="translate(-0.9,-0.8)" fill="#25F4EE" d="M16.6 5.82s.51.5 0 0A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/><path transform="translate(0.9,0.8)" fill="#FE2C55" d="M16.6 5.82s.51.5 0 0A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/><path fill="#FFFFFF" d="M16.6 5.82s.51.5 0 0A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></g></svg>
-            </div>
-            <div class="social-meta">
-              <h3>TikTok</h3>
-              <span class="social-handle">@jirunofficial</span>
-            </div>
-          </div>
-          <p>Konten seru, clip terbaru, dan info live resmi JIRUN OFFICIAL.</p>
-          <span class="social-cta"><span>Kunjungi</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
-        </a>
-
-        <a href="https://www.youtube.com/@jirunofficial" target="_blank" rel="noopener noreferrer" class="social-card plat-youtube">
-          <div class="social-head">
-            <div class="social-icon">
-              <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#FFFFFF"/><path fill="#FF0000" d="M40.2 15.9a4.3 4.3 0 0 0-3-3C34.5 12.2 24 12.2 24 12.2s-10.5 0-13.2.7a4.3 4.3 0 0 0-3 3C7.1 18.6 7.1 24 7.1 24s0 5.4.7 8.1a4.3 4.3 0 0 0 3 3c2.7.7 13.2.7 13.2.7s10.5 0 13.2-.7a4.3 4.3 0 0 0 3-3c.7-2.7.7-8.1.7-8.1s0-5.4-.7-8.1z"/><polygon fill="#FFFFFF" points="20.6,29.1 20.6,18.9 29.4,24"/></svg>
-            </div>
-            <div class="social-meta">
-              <h3>YouTube</h3>
-              <span class="social-handle">@jirunofficial</span>
-            </div>
-          </div>
-          <p>Video lengkap, siaran ulang, dan dokumentasi resmi.</p>
-          <span class="social-cta"><span>Kunjungi</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
-        </a>
-
-        <a href="https://www.instagram.com/jirunofficial" target="_blank" rel="noopener noreferrer" class="social-card plat-instagram">
-          <div class="social-head">
-            <div class="social-icon">
-              <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="igGrad" cx="30%" cy="107%" r="150%"><stop offset="0%" stop-color="#fdf497"/><stop offset="5%" stop-color="#fdf497"/><stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/><stop offset="90%" stop-color="#285AEB"/></radialGradient></defs><rect width="48" height="48" rx="12" fill="url(#igGrad)"/><rect x="10.5" y="10.5" width="27" height="27" rx="7.5" fill="none" stroke="#FFFFFF" stroke-width="3"/><circle cx="24" cy="24" r="6.4" fill="none" stroke="#FFFFFF" stroke-width="3"/><circle cx="31.8" cy="16.2" r="2" fill="#FFFFFF"/></svg>
-            </div>
-            <div class="social-meta">
-              <h3>Instagram</h3>
-              <span class="social-handle">@jirunofficial</span>
-            </div>
-          </div>
-          <p>Update pengumuman, story harian, dan sorotan komunitas.</p>
-          <span class="social-cta"><span>Kunjungi</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
-        </a>
-
-        <a href="https://t.me/jirunofficial" target="_blank" rel="noopener noreferrer" class="social-card plat-telegram">
-          <div class="social-head">
-            <div class="social-icon">
-              <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="tgGrad" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#37AEE2"/><stop offset="100%" stop-color="#1E96C8"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#tgGrad)"/><path fill="#FFFFFF" d="M35.6 13.7l-4.5 21.1c-.3 1.5-1.2 1.9-2.5 1.2l-6.8-5-3.3 3.2c-.4.4-.7.7-1.4.7l.5-7 12.7-11.5c.6-.5-.1-.8-.9-.3l-15.7 9.9-6.8-2.1c-1.5-.5-1.5-1.5.3-2.2l26.5-10.2c1.2-.5 2.3.3 1.9 2.2z"/></svg>
-            </div>
-            <div class="social-meta">
-              <h3>Telegram</h3>
-              <span class="social-handle">@jirunofficial</span>
-            </div>
-          </div>
-          <p>Channel informasi cepat, jadwal rilis, dan link terbaru.</p>
-          <span class="social-cta"><span>Kunjungi</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
-        </a>
-
-        <a href="https://whatsapp.com/channel/" target="_blank" rel="noopener noreferrer" class="social-card plat-whatsapp">
-          <div class="social-head">
-            <div class="social-icon">
-              <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#25D366"/><path fill="#FFFFFF" d="M24.05 9.5C16.1 9.5 9.65 15.95 9.65 23.9c0 2.54.66 5.02 1.92 7.2L9.5 38.5l7.62-2a14.37 14.37 0 0 0 6.93 1.77c7.95 0 14.4-6.45 14.4-14.4S32 9.5 24.05 9.5zm0 26.35c-2.15 0-4.25-.58-6.08-1.66l-.44-.26-4.52 1.19 1.21-4.4-.28-.45a11.9 11.9 0 0 1-1.83-6.37c0-6.58 5.36-11.94 11.94-11.94 6.58 0 11.94 5.36 11.94 11.94 0 6.58-5.36 11.95-11.94 11.95zm6.55-8.94c-.36-.18-2.12-1.05-2.45-1.17-.33-.12-.57-.18-.81.18-.24.36-.93 1.17-1.14 1.41-.21.24-.42.27-.78.09-.36-.18-1.52-.56-2.89-1.78-1.07-.95-1.79-2.13-2-2.49-.21-.36-.02-.55.16-.73.16-.16.36-.42.54-.63.18-.21.24-.36.36-.6.12-.24.06-.45-.03-.63-.09-.18-.81-1.95-1.11-2.67-.29-.7-.59-.61-.81-.62h-.69c-.24 0-.63.09-.96.45-.33.36-1.26 1.23-1.26 3s1.29 3.48 1.47 3.72c.18.24 2.54 3.88 6.16 5.44.86.37 1.53.59 2.05.76.86.27 1.65.23 2.27.14.69-.1 2.12-.87 2.42-1.71.3-.84.3-1.56.21-1.71-.09-.15-.33-.24-.69-.42z"/></svg>
-            </div>
-            <div class="social-meta">
-              <h3>WhatsApp</h3>
-              <span class="social-handle">Saluran Resmi</span>
-            </div>
-          </div>
-          <p>Saluran resmi untuk notifikasi langsung ke ponsel kamu.</p>
-          <span class="social-cta"><span>Kunjungi</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
-        </a>
-
-        <a href="https://x.com/jirunofficial" target="_blank" rel="noopener noreferrer" class="social-card plat-x">
-          <div class="social-head">
-            <div class="social-icon">
-              <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#000000"/><path fill="#FFFFFF" transform="translate(11,11) scale(1.08)" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-            </div>
-            <div class="social-meta">
-              <h3>X (Twitter)</h3>
-              <span class="social-handle">@jirunofficial</span>
-            </div>
-          </div>
-          <p>Info singkat real-time dan pemberitahuan penting portal.</p>
-          <span class="social-cta"><span>Kunjungi</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
-        </a>
-      </div>
-    </section>
-
-    <!-- Feature Strip -->
-    <section id="keunggulan">
-      <div class="section-header">
-        <span class="section-ribbon alt">CH.03 · KEUNGGULAN</span>
-        <h2>Kenapa Pakai Portal Ini?</h2>
-      </div>
-      <div class="features">
-        <div class="feature">
-          <h4>Proteksi Anti-Curi Full</h4>
-          <p>Layar ERROR 403 otomatis muncul penuh jika website dibuka di domain asing, disalin, atau diinspeksi.</p>
+        <div class="launcher-actions" id="launcher-container">
+          <a href="https://www-jirunkomal.vercel.app/login.html" target="_blank" rel="noopener noreferrer" class="launch-btn theme-pink">
+            <span class="launch-left">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+              <span>Akses JIRUN KOMAL</span>
+            </span>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+          <a href="https://www-jirunlive.vercel.app/" target="_blank" rel="noopener noreferrer" class="launch-btn theme-cyan">
+            <span class="launch-left">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"></circle><path d="M16.24 7.76a6 6 0 0 1 0 8.49"></path><path d="M7.76 16.24a6 6 0 0 1 0-8.49"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path><path d="M4.93 19.07a10 10 0 0 1 0-14.14"></path></svg>
+              <span>Akses JIRUN LIVE</span>
+            </span>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
         </div>
-        <div class="feature">
-          <h4>Siap untuk APK</h4>
-          <p>Ukuran tombol ergonomis, navigasi bawah melayang, dan mendukung area aman layar ponsel.</p>
-        </div>
-        <div class="feature">
-          <h4>Atur Link di app.js</h4>
-          <p>Cukup edit satu file <code>app.js</code> untuk menambah link website tujuan maupun akun social media.</p>
-        </div>
-      </div>
+      </div></div>
     </section>
-
-    <!-- FAQ -->
-    <section id="faq">
-      <div class="section-header">
-        <span class="section-ribbon faq">CH.04 · PANDUAN</span>
-        <h2>Pertanyaan Umum</h2>
-        <p>Panduan singkat pengelolaan link dan proteksi portal.</p>
-      </div>
-
-      <div class="faq-list">
-        <details class="faq-item" open>
-          <summary>Bagaimana cara menambah link website tujuan?</summary>
-          <div class="faq-body">
-            Buka file <code>app.js</code>, lalu tambahkan blok baru di dalam <code>DAFTAR_LAYANAN</code>. Tombol utama, kartu layanan, dan jumlah layanan otomatis bertambah.
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>Di mana tempat mengubah akun TikTok dan social media lain?</summary>
-          <div class="faq-body">
-            Cukup ubah bagian <code>SOSIAL_MEDIA</code> di dalam file <code>app.js</code>. Isi username, link akun, serta keterangan tiap platform.
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>Kapan layar blokir "Website yang kamu curi diblokir" aktif penuh?</summary>
-          <div class="faq-body">
-            Tambahkan domain resmi kamu ke dalam <code>ALLOWED_DOMAINS</code> di file <code>app.js</code>. Setelah itu, siapa pun yang membuka atau menyalin website di domain lain akan langsung terkunci penuh.
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <footer>
-      &copy; 2026 JIRUN OFFICIAL &middot; All rights reserved.
-    </footer>
   </main>
-
-  <!-- Floating Comic Dock (Mobile / APK) -->
-  <div class="dock-wrap">
-    <nav class="dock" aria-label="Navigasi Aplikasi">
-      <a href="#beranda" class="active">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-          <polyline points="9 22 9 12 15 12 15 22"></polyline>
-        </svg>
-        <span>Beranda</span>
-      </a>
-      <a href="#layanan">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-          <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-          <rect x="14" y="14" width="7" height="7" rx="1"></rect>
-          <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-        </svg>
-        <span>Layanan</span>
-      </a>
-      <a href="#sosmed">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="18" cy="5" r="3"></circle>
-          <circle cx="6" cy="12" r="3"></circle>
-          <circle cx="18" cy="19" r="3"></circle>
-          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-        </svg>
-        <span>Sosmed</span>
-      </a>
-      <a href="#keunggulan">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-        </svg>
-        <span>Fitur</span>
-      </a>
-      <a href="#faq">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="10"></circle>
-          <line x1="12" y1="16" x2="12" y2="12"></line>
-          <line x1="12" y1="8" x2="12.01" y2="8"></line>
-        </svg>
-        <span>FAQ</span>
-      </a>
-    </nav>
-  </div>
 
   <!-- ================================================================
        LAYAR ERROR / BLOKIR FULL MANGA (muncul otomatis jika dicuri)
