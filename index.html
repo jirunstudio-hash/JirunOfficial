@@ -31,9 +31,1121 @@
   <link rel="apple-touch-icon" href="https://cdn.imagetourls.com/uploads/tyImg/Kq5zCEYZ.jpg">
   <link rel="preload" as="image" href="https://wsrv.nl/?url=https%3A%2F%2Fcdn.imagetourls.com%2Fuploads%2FtyImg%2FKq5zCEYZ.jpg&w=128&h=128&fit=cover&mask=circle&output=png" fetchpriority="high">
 
-  <link rel="stylesheet" href="style.css">
+  <style>
+:root {
+  --paper: #faf5e8;
+  --paper-alt: #fffdf7;
+  --paper-dim: #efe7d3;
+  --ink: #111111;
+  --ink-soft: #2b2b2b;
+  --muted: #4a463c;
+  --yellow: #ffde59;
+  --red: #ff3131;
+  --red-tint: #ffe2e2;
+  --cyan: #00c2ff;
+  --cyan-tint: #dbf6ff;
+  --emerald: #00b86b;
+  --emerald-tint: #d9fceb;
+  --purple: #a855f7;
+  --purple-tint: #f3e8ff;
+  --font-comic: "Bangers", "Impact", "Arial Black", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--paper);
+}
+
+body {
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  overflow-x: hidden;
+  padding-bottom: 108px;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+/* Scrollbar Komik */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--paper-dim); border-left: 2px solid var(--ink); }
+::-webkit-scrollbar-thumb { background: var(--yellow); border: 2px solid var(--ink); }
+
+/* Background Halftone & Speedlines */
+.halftone-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(rgba(17, 17, 17, 0.13) 1.25px, transparent 1.25px),
+    radial-gradient(rgba(255, 49, 49, 0.055) 1.1px, transparent 1.1px);
+  background-size: 16px 16px, 32px 32px;
+  background-position: 0 0, 8px 8px;
+}
+
+.speedlines-bg {
+  position: fixed;
+  inset: -40%;
+  z-index: -1;
+  pointer-events: none;
+  background: repeating-conic-gradient(
+    from 0deg at 50% 35%,
+    rgba(17, 17, 17, 0.055) 0deg 2.5deg,
+    transparent 2.5deg 10deg
+  );
+  -webkit-mask-image: radial-gradient(ellipse at 50% 35%, transparent 22%, #000 72%);
+  mask-image: radial-gradient(ellipse at 50% 35%, transparent 22%, #000 72%);
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  font-weight: 800;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 18px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ================= NAVBAR ================= */
+.nav-shell {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: calc(12px + env(safe-area-inset-top)) 14px 8px;
+}
+
+.navbar {
+  max-width: 1040px;
+  margin: 0 auto;
+  min-height: 60px;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-radius: 6px;
+  background: var(--yellow);
+  background-image: radial-gradient(rgba(17, 17, 17, 0.14) 1px, transparent 1px);
+  background-size: 10px 10px;
+  border: 3.5px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  font-family: var(--font-comic);
+  font-size: 1.55rem;
+  letter-spacing: 1.2px;
+  line-height: 1;
+  text-shadow: 2px 2px 0 #ffffff;
+}
+
+.brand img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--ink);
+  box-shadow: 2.5px 2.5px 0 var(--ink);
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.nav-links {
+  display: none;
+  align-items: center;
+  gap: 18px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 2px solid transparent;
+  transition: background 0.12s, border-color 0.12s, box-shadow 0.12s;
+}
+
+.nav-links a:hover {
+  background: #ffffff;
+  border-color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  background: var(--emerald);
+  border: 2.5px solid var(--ink);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  box-shadow: 2.5px 2.5px 0 var(--ink);
+  transform: rotate(2deg);
+}
+
+.live-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--yellow);
+  border: 1.5px solid var(--ink);
+  animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+  from { transform: scale(0.85); }
+  to { transform: scale(1.25); }
+}
+
+/* ================= HERO ================= */
+.hero {
+  padding: 40px 0 28px;
+  text-align: center;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 8px;
+  border-radius: 4px;
+  background: #ffffff;
+  border: 3px solid var(--ink);
+  font-size: 0.8rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--ink);
+  margin-bottom: 20px;
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: rotate(-1.5deg);
+}
+
+.hero-badge-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 9px;
+  border-radius: 3px;
+  font-family: var(--font-comic);
+  font-size: 0.92rem;
+  letter-spacing: 1px;
+  background: var(--red);
+  color: #ffffff;
+  border: 2px solid var(--ink);
+}
+
+.hero-logo-box {
+  width: 108px;
+  height: 108px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  padding: 5px;
+  background: var(--yellow);
+  border: 4px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.hero-logo-box img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  background: #ffffff;
+  border: 3px solid var(--ink);
+}
+
+.hero h1 {
+  font-family: var(--font-comic);
+  font-size: clamp(2.5rem, 7.5vw, 4.4rem);
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  line-height: 1.12;
+  color: var(--ink);
+  text-shadow: 3px 3px 0 #ffffff;
+  margin-bottom: 24px;
+}
+
+.hero h1 span {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 18px;
+  background: var(--red);
+  color: #ffffff;
+  border: 4px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 6px 6px 0 var(--ink);
+  transform: rotate(-1.2deg);
+  text-shadow: 2px 2px 0 var(--ink);
+}
+
+/* Speech Bubble Hero */
+.hero-bubble {
+  position: relative;
+  max-width: 590px;
+  margin: 0 auto 32px;
+  padding: 15px 22px;
+  background: #ffffff;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 5px 5px 0 var(--ink);
+  font-size: clamp(0.95rem, 2.2vw, 1.08rem);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.hero-bubble::before {
+  content: "";
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 0 11px 16px 11px;
+  border-style: solid;
+  border-color: transparent transparent var(--ink) transparent;
+}
+
+.hero-bubble::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 0 8px 12px 8px;
+  border-style: solid;
+  border-color: transparent transparent #ffffff transparent;
+}
+
+/* ================= LAUNCHER BOX ================= */
+.launcher-box {
+  position: relative;
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 24px 18px 18px;
+  border-radius: 6px;
+  background: var(--paper-alt);
+  border: 4px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+  text-align: left;
+}
+
+.launcher-box::before {
+  content: "VOL. 01 · PORTAL";
+  position: absolute;
+  top: -15px;
+  left: 16px;
+  background: var(--yellow);
+  border: 3px solid var(--ink);
+  padding: 2px 11px;
+  font-family: var(--font-comic);
+  font-size: 15px;
+  letter-spacing: 1.3px;
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(-2deg);
+}
+
+.launcher-box::after {
+  content: "GO!";
+  position: absolute;
+  top: -17px;
+  right: 16px;
+  background: var(--red);
+  color: #ffffff;
+  border: 3px solid var(--ink);
+  padding: 2px 11px;
+  font-family: var(--font-comic);
+  font-size: 16px;
+  letter-spacing: 1.3px;
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(4deg);
+}
+
+.launcher-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 4px 14px;
+  font-size: 0.9rem;
+  color: var(--ink);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.launcher-count {
+  font-size: 0.74rem;
+  padding: 3px 10px;
+  border-radius: 3px;
+  background: var(--ink);
+  color: var(--yellow);
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.launcher-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.launch-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 58px;
+  padding: 13px 18px;
+  border-radius: 5px;
+  border: 3px solid var(--ink);
+  text-decoration: none;
+  font-weight: 900;
+  font-size: 0.98rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+}
+
+.launch-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.launch-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.launch-btn.theme-pink {
+  background: var(--red);
+  color: #ffffff;
+}
+
+.launch-btn.theme-cyan {
+  background: var(--cyan);
+  color: var(--ink);
+}
+
+.launch-btn.theme-emerald {
+  background: var(--emerald);
+  color: #ffffff;
+}
+
+.launch-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ================= SECTIONS ================= */
+section { padding: 44px 0 8px; }
+
+.section-header {
+  text-align: center;
+  max-width: 580px;
+  margin: 0 auto 28px;
+}
+
+.section-ribbon {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 3px 12px;
+  background: var(--ink);
+  color: var(--yellow);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  transform: skew(-8deg);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
+}
+
+.section-ribbon.alt { background: var(--cyan); color: var(--ink); border: 2px solid var(--ink); }
+.section-ribbon.faq { background: var(--red); color: #ffffff; border: 2px solid var(--ink); }
+
+.section-header h2 {
+  font-family: var(--font-comic);
+  font-size: clamp(2rem, 5vw, 2.9rem);
+  font-weight: 400;
+  letter-spacing: 1.3px;
+  line-height: 1.05;
+  color: var(--ink);
+  text-shadow: 2.5px 2.5px 0 var(--yellow);
+  margin-bottom: 8px;
+}
+
+.section-header p {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* ================= BENTO CARDS ================= */
+.bento-access { display: grid; grid-template-columns: 1fr; gap: 18px; }
+
+.bento-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  padding: 24px 22px;
+  background: #ffffff;
+  border: 3.5px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.bento-item:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.bento-item.theme-pink { background-color: var(--red-tint); }
+.bento-item.theme-cyan { background-color: var(--cyan-tint); }
+.bento-item.theme-emerald { background-color: var(--emerald-tint); }
+
+.item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.icon-tile {
+  width: 50px;
+  height: 50px;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.theme-pink .icon-tile { background: var(--red); color: #ffffff; }
+.theme-cyan .icon-tile { background: var(--cyan); color: var(--ink); }
+.theme-emerald .icon-tile { background: var(--emerald); color: #ffffff; }
+
+.tag-clean {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 4px;
+  background: #ffffff;
+  border: 2.5px solid var(--ink);
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--ink);
+  box-shadow: 2.5px 2.5px 0 var(--ink);
+  transform: rotate(2deg);
+}
+
+.tag-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+  border: 1.5px solid var(--ink);
+  animation: pulse 1s infinite alternate;
+}
+
+.bento-item h3 {
+  font-family: var(--font-comic);
+  font-size: 1.75rem;
+  letter-spacing: 0.8px;
+  line-height: 1.1;
+  color: var(--ink);
+  text-shadow: 2px 2px 0 #ffffff;
+  margin-bottom: 8px;
+}
+
+.bento-item p {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-bottom: 20px;
+}
+
+.bento-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 50px;
+  padding: 11px 16px;
+  border-radius: 5px;
+  border: 3px solid var(--ink);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.theme-pink .bento-link { background: var(--red); color: #ffffff; }
+.theme-cyan .bento-link { background: var(--cyan); color: var(--ink); }
+.theme-emerald .bento-link { background: var(--emerald); color: #ffffff; }
+
+.bento-link:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
+.bento-link:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+
+/* ================= FEATURES ================= */
+.features { display: grid; grid-template-columns: 1fr; gap: 14px; }
+
+.feature {
+  padding: 20px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 3px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.feature:nth-child(2) {
+  background: var(--yellow);
+  background-image: radial-gradient(rgba(17, 17, 17, 0.1) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+
+.feature h4 {
+  font-family: var(--font-comic);
+  font-size: 1.4rem;
+  letter-spacing: 0.8px;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.feature p {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+/* ================= FAQ ================= */
+.faq-list { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+
+details.faq-item {
+  background: #ffffff;
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+details.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 15px 18px;
+  font-size: 0.96rem;
+  font-weight: 900;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--paper-alt);
+}
+
+details.faq-item[open] summary {
+  background: var(--yellow);
+  border-bottom: 2.5px solid var(--ink);
+}
+
+details.faq-item summary::-webkit-details-marker { display: none; }
+details.faq-item summary::after {
+  content: "+";
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 900;
+  line-height: 1;
+  flex-shrink: 0;
+}
+details.faq-item[open] summary::after { content: "−"; background: var(--red); color: #ffffff; }
+
+.faq-body {
+  padding: 14px 18px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  background: #ffffff;
+}
+
+footer {
+  margin-top: 48px;
+  padding: 20px 12px 8px;
+  border-top: 3px dashed var(--ink);
+  text-align: center;
+  font-family: var(--font-comic);
+  font-size: 1.15rem;
+  letter-spacing: 1.3px;
+  color: var(--ink);
+  text-shadow: 1.5px 1.5px 0 var(--yellow);
+}
+
+/* ================= FLOATING COMIC DOCK ================= */
+.dock-wrap {
+  position: fixed;
+  left: 14px;
+  right: 14px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  z-index: 60;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.dock {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 440px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  padding: 6px;
+  border-radius: 8px;
+  background: var(--paper-alt);
+  border: 3px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.dock a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 7px 4px;
+  border-radius: 5px;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 0.68rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  border: 2px solid transparent;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.dock a.active,
+.dock a:active {
+  background: var(--yellow);
+  border-color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+/* ================= SOCIAL MEDIA RESMI ================= */
+.section-ribbon.social {
+  background: #ff3131;
+  color: #ffffff;
+}
+
+.social-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.social-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 6px;
+  background: var(--paper-alt);
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+  overflow: hidden;
+}
+
+.social-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--soc-accent, var(--yellow));
+  border-bottom: 2px solid var(--ink);
+}
+
+.social-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 var(--ink);
+}
+
+.social-card:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.social-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+.social-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #ffffff;
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.social-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.social-meta h3 {
+  font-family: var(--font-comic);
+  font-size: 1.45rem;
+  letter-spacing: 0.8px;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.social-handle {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: var(--dim);
+  border: 2px solid var(--ink);
+  color: var(--ink);
+}
+
+.social-card p {
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.social-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 5px;
+  font-size: 0.82rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  background: var(--yellow);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.plat-tiktok    { --soc-accent: #25f4ee; --soc-fg: #ffffff; }
+.plat-instagram { --soc-accent: linear-gradient(90deg, #fdf497, #fd5949, #d6249f, #285aeb); --soc-fg: #ffffff; }
+.plat-youtube   { --soc-accent: #ff0000; --soc-fg: #ffffff; }
+.plat-telegram  { --soc-accent: #229ed9; --soc-fg: #ffffff; }
+.plat-whatsapp  { --soc-accent: #25d366; --soc-fg: #ffffff; }
+.plat-x         { --soc-accent: #000000; --soc-fg: #ffffff; }
+
+/* ================= LAYAR ERROR 403 / BLOKIR FULL MANGA ================= */
+body {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+code {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.block-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: #161616;
+  background-image:
+    radial-gradient(rgba(255, 222, 89, 0.14) 1.6px, transparent 1.6px),
+    radial-gradient(rgba(255, 49, 49, 0.16) 1.6px, transparent 1.6px);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+  overflow-y: auto;
+}
+
+.block-overlay[hidden] {
+  display: none;
+}
+
+.noscript-overlay {
+  display: flex !important;
+}
+
+.block-speedlines {
+  position: fixed;
+  inset: -40%;
+  pointer-events: none;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 49, 49, 0.18) 0deg 4deg,
+    transparent 4deg 14deg
+  );
+  opacity: 0.7;
+}
+
+.block-card {
+  position: relative;
+  z-index: 2;
+  max-width: 460px;
+  width: 100%;
+  text-align: center;
+  padding: 36px 24px 26px;
+  border-radius: 8px;
+  background: var(--paper-alt);
+  border: 4px solid var(--ink);
+  box-shadow: 10px 10px 0 var(--red), 16px 16px 0 #000000;
+}
+
+.block-stamp {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  padding: 5px 16px;
+  background: var(--yellow);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  font-family: var(--font-comic);
+  font-size: 1.15rem;
+  letter-spacing: 1.2px;
+  white-space: nowrap;
+}
+
+.block-logo-mini {
+  width: 58px;
+  height: 58px;
+  margin: 10px auto 12px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  background: var(--paper);
+}
+
+.block-logo-mini img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.block-icon {
+  position: absolute;
+  top: 22px;
+  right: 20px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-comic);
+  font-size: 1.55rem;
+  background: var(--red);
+  color: #ffffff;
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(8deg);
+}
+
+.block-card h2 {
+  font-family: var(--font-comic);
+  font-size: 2.05rem;
+  line-height: 1.05;
+  letter-spacing: 0.9px;
+  margin-bottom: 10px;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+
+.block-desc {
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.block-meta {
+  text-align: left;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  display: grid;
+  gap: 8px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.block-meta > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  border-bottom: 1.5px dashed rgba(17, 17, 17, 0.25);
+  padding-bottom: 6px;
+}
+
+.block-meta > div:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.block-meta span {
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.block-meta strong {
+  font-family: var(--font-mono);
+  color: var(--red);
+  text-align: right;
+  word-break: break-all;
+}
+
+.block-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 12px 18px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  font-family: var(--font-comic);
+  font-size: 1.2rem;
+  letter-spacing: 0.9px;
+  background: var(--yellow);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.block-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.block-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.block-btn[hidden] {
+  display: none;
+}
+
+.block-foot {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+@media (min-width: 600px) {
+  .social-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 720px) {
+  body { padding-bottom: 48px; }
+  .nav-links { display: flex; }
+  .dock-wrap { display: none; }
+  .hero { padding: 56px 0 38px; }
+  .launcher-actions { grid-template-columns: 1fr 1fr; }
+  .bento-access { grid-template-columns: 1fr 1fr; }
+  .social-grid { grid-template-columns: repeat(3, 1fr); }
+  .features { grid-template-columns: repeat(3, 1fr); }
+}
+  </style>
 </head>
 <body>
+
+  <!-- Jika JavaScript dimatikan, tampilkan layar error komik penuh -->
+  <noscript>
+    <div class="block-overlay noscript-overlay">
+      <div class="block-speedlines" aria-hidden="true"></div>
+      <div class="block-card">
+        <div class="block-stamp">ERROR 403</div>
+        <div class="block-icon">!</div>
+        <h2>Website yang kamu curi diblokir!</h2>
+        <p class="block-desc">JavaScript harus diaktifkan untuk membuka portal resmi <strong>JIRUN OFFICIAL</strong>.</p>
+      </div>
+    </div>
+  </noscript>
 
   <div class="halftone-bg" aria-hidden="true"></div>
   <div class="speedlines-bg" aria-hidden="true"></div>
@@ -55,7 +1167,8 @@
       <nav class="nav-links" aria-label="Menu Utama">
         <a href="#beranda">Beranda</a>
         <a href="#layanan">Layanan</a>
-        <a href="#keunggulan">Keunggulan</a>
+        <a href="#sosmed">Sosmed</a>
+        <a href="#keunggulan">Fitur</a>
         <a href="#faq">FAQ</a>
       </nav>
 
@@ -70,8 +1183,8 @@
     <!-- Hero Manga Cover -->
     <section id="beranda" class="hero">
       <div class="hero-badge">
-        <span class="hero-badge-dot">NEW!</span>
-        <span>Portal Resmi JIRUN OFFICIAL</span>
+        <span class="hero-badge-dot">RESMI!</span>
+        <span>Portal Utama JIRUN OFFICIAL</span>
       </div>
 
       <div class="hero-logo-box">
@@ -85,7 +1198,7 @@
       </div>
 
       <h1>Akses Lebih Simpel.<br><span>Tampilan Lebih Menyala!</span></h1>
-      <p class="hero-bubble">Satu halaman bersih, tegas bergaya manga, dan penuh energi untuk langsung membuka layanan utama pilihan Anda di browser maupun APK.</p>
+      <p class="hero-bubble">Satu halaman bersih bergaya manga yang terlindungi penuh. Semua link website tujuan dan akun social media resmi <strong>@jirunofficial</strong> terkumpul di sini.</p>
 
       <div class="launcher-box">
         <div class="launcher-label">
@@ -99,31 +1212,125 @@
     <!-- Bento Layanan -->
     <section id="layanan">
       <div class="section-header">
-        <span class="section-ribbon">CH.01 · MENU UTAMA</span>
+        <span class="section-ribbon">CH.01 · LINK TUJUAN</span>
         <h2>Layanan Utama</h2>
-        <p>Tampilan komik dengan kontras tinggi agar setiap menu mudah dikenali dan nyaman ditekan.</p>
+        <p>Semua link website tujuan diatur terpusat lewat <code>app.js</code> dengan tampilan kontras tinggi yang nyaman ditekan.</p>
       </div>
       <div class="bento-access" id="cards-container"></div>
+    </section>
+
+    <!-- Social Media Resmi -->
+    <section id="sosmed">
+      <div class="section-header">
+        <span class="section-ribbon social">CH.02 · SOCIAL MEDIA</span>
+        <h2>Akun Resmi JIRUN OFFICIAL</h2>
+        <p>Ikuti semua akun social media resmi <strong>@jirunofficial</strong> untuk info update, jadwal, dan pengumuman terbaru.</p>
+      </div>
+      <div class="social-grid" id="social-container">
+        <a href="https://www.tiktok.com/@jirunofficial" target="_blank" rel="noopener noreferrer" class="social-card plat-tiktok">
+          <div class="social-head">
+            <div class="social-icon">
+              <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#010101"/><g transform="translate(10,9) scale(1.18)"><path transform="translate(-0.9,-0.8)" fill="#25F4EE" d="M16.6 5.82s.51.5 0 0A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/><path transform="translate(0.9,0.8)" fill="#FE2C55" d="M16.6 5.82s.51.5 0 0A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/><path fill="#FFFFFF" d="M16.6 5.82s.51.5 0 0A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></g></svg>
+            </div>
+            <div class="social-meta">
+              <h3>TikTok</h3>
+              <span class="social-handle">@jirunofficial</span>
+            </div>
+          </div>
+          <p>Konten seru, clip terbaru, dan info live resmi JIRUN OFFICIAL.</p>
+          <span class="social-cta"><span>Kunjungi</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
+        </a>
+
+        <a href="https://www.youtube.com/@jirunofficial" target="_blank" rel="noopener noreferrer" class="social-card plat-youtube">
+          <div class="social-head">
+            <div class="social-icon">
+              <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#FFFFFF"/><path fill="#FF0000" d="M40.2 15.9a4.3 4.3 0 0 0-3-3C34.5 12.2 24 12.2 24 12.2s-10.5 0-13.2.7a4.3 4.3 0 0 0-3 3C7.1 18.6 7.1 24 7.1 24s0 5.4.7 8.1a4.3 4.3 0 0 0 3 3c2.7.7 13.2.7 13.2.7s10.5 0 13.2-.7a4.3 4.3 0 0 0 3-3c.7-2.7.7-8.1.7-8.1s0-5.4-.7-8.1z"/><polygon fill="#FFFFFF" points="20.6,29.1 20.6,18.9 29.4,24"/></svg>
+            </div>
+            <div class="social-meta">
+              <h3>YouTube</h3>
+              <span class="social-handle">@jirunofficial</span>
+            </div>
+          </div>
+          <p>Video lengkap, siaran ulang, dan dokumentasi resmi.</p>
+          <span class="social-cta"><span>Kunjungi</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
+        </a>
+
+        <a href="https://www.instagram.com/jirunofficial" target="_blank" rel="noopener noreferrer" class="social-card plat-instagram">
+          <div class="social-head">
+            <div class="social-icon">
+              <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="igGrad" cx="30%" cy="107%" r="150%"><stop offset="0%" stop-color="#fdf497"/><stop offset="5%" stop-color="#fdf497"/><stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/><stop offset="90%" stop-color="#285AEB"/></radialGradient></defs><rect width="48" height="48" rx="12" fill="url(#igGrad)"/><rect x="10.5" y="10.5" width="27" height="27" rx="7.5" fill="none" stroke="#FFFFFF" stroke-width="3"/><circle cx="24" cy="24" r="6.4" fill="none" stroke="#FFFFFF" stroke-width="3"/><circle cx="31.8" cy="16.2" r="2" fill="#FFFFFF"/></svg>
+            </div>
+            <div class="social-meta">
+              <h3>Instagram</h3>
+              <span class="social-handle">@jirunofficial</span>
+            </div>
+          </div>
+          <p>Update pengumuman, story harian, dan sorotan komunitas.</p>
+          <span class="social-cta"><span>Kunjungi</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
+        </a>
+
+        <a href="https://t.me/jirunofficial" target="_blank" rel="noopener noreferrer" class="social-card plat-telegram">
+          <div class="social-head">
+            <div class="social-icon">
+              <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="tgGrad" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#37AEE2"/><stop offset="100%" stop-color="#1E96C8"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#tgGrad)"/><path fill="#FFFFFF" d="M35.6 13.7l-4.5 21.1c-.3 1.5-1.2 1.9-2.5 1.2l-6.8-5-3.3 3.2c-.4.4-.7.7-1.4.7l.5-7 12.7-11.5c.6-.5-.1-.8-.9-.3l-15.7 9.9-6.8-2.1c-1.5-.5-1.5-1.5.3-2.2l26.5-10.2c1.2-.5 2.3.3 1.9 2.2z"/></svg>
+            </div>
+            <div class="social-meta">
+              <h3>Telegram</h3>
+              <span class="social-handle">@jirunofficial</span>
+            </div>
+          </div>
+          <p>Channel informasi cepat, jadwal rilis, dan link terbaru.</p>
+          <span class="social-cta"><span>Kunjungi</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
+        </a>
+
+        <a href="https://whatsapp.com/channel/" target="_blank" rel="noopener noreferrer" class="social-card plat-whatsapp">
+          <div class="social-head">
+            <div class="social-icon">
+              <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#25D366"/><path fill="#FFFFFF" d="M24.05 9.5C16.1 9.5 9.65 15.95 9.65 23.9c0 2.54.66 5.02 1.92 7.2L9.5 38.5l7.62-2a14.37 14.37 0 0 0 6.93 1.77c7.95 0 14.4-6.45 14.4-14.4S32 9.5 24.05 9.5zm0 26.35c-2.15 0-4.25-.58-6.08-1.66l-.44-.26-4.52 1.19 1.21-4.4-.28-.45a11.9 11.9 0 0 1-1.83-6.37c0-6.58 5.36-11.94 11.94-11.94 6.58 0 11.94 5.36 11.94 11.94 0 6.58-5.36 11.95-11.94 11.95zm6.55-8.94c-.36-.18-2.12-1.05-2.45-1.17-.33-.12-.57-.18-.81.18-.24.36-.93 1.17-1.14 1.41-.21.24-.42.27-.78.09-.36-.18-1.52-.56-2.89-1.78-1.07-.95-1.79-2.13-2-2.49-.21-.36-.02-.55.16-.73.16-.16.36-.42.54-.63.18-.21.24-.36.36-.6.12-.24.06-.45-.03-.63-.09-.18-.81-1.95-1.11-2.67-.29-.7-.59-.61-.81-.62h-.69c-.24 0-.63.09-.96.45-.33.36-1.26 1.23-1.26 3s1.29 3.48 1.47 3.72c.18.24 2.54 3.88 6.16 5.44.86.37 1.53.59 2.05.76.86.27 1.65.23 2.27.14.69-.1 2.12-.87 2.42-1.71.3-.84.3-1.56.21-1.71-.09-.15-.33-.24-.69-.42z"/></svg>
+            </div>
+            <div class="social-meta">
+              <h3>WhatsApp</h3>
+              <span class="social-handle">Saluran Resmi</span>
+            </div>
+          </div>
+          <p>Saluran resmi untuk notifikasi langsung ke ponsel kamu.</p>
+          <span class="social-cta"><span>Kunjungi</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
+        </a>
+
+        <a href="https://x.com/jirunofficial" target="_blank" rel="noopener noreferrer" class="social-card plat-x">
+          <div class="social-head">
+            <div class="social-icon">
+              <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#000000"/><path fill="#FFFFFF" transform="translate(11,11) scale(1.08)" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </div>
+            <div class="social-meta">
+              <h3>X (Twitter)</h3>
+              <span class="social-handle">@jirunofficial</span>
+            </div>
+          </div>
+          <p>Info singkat real-time dan pemberitahuan penting portal.</p>
+          <span class="social-cta"><span>Kunjungi</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
+        </a>
+      </div>
     </section>
 
     <!-- Feature Strip -->
     <section id="keunggulan">
       <div class="section-header">
-        <span class="section-ribbon alt">CH.02 · KEUNGGULAN</span>
+        <span class="section-ribbon alt">CH.03 · KEUNGGULAN</span>
         <h2>Kenapa Pakai Portal Ini?</h2>
       </div>
       <div class="features">
         <div class="feature">
-          <h4>Gaya Manga Hidup</h4>
-          <p>Garis tinta tegas, pola halftone, dan aksen warna kontras yang langsung menonjol.</p>
+          <h4>Proteksi Anti-Curi Full</h4>
+          <p>Layar ERROR 403 otomatis muncul penuh jika website dibuka di domain asing, disalin, atau diinspeksi.</p>
         </div>
         <div class="feature">
           <h4>Siap untuk APK</h4>
           <p>Ukuran tombol ergonomis, navigasi bawah melayang, dan mendukung area aman layar ponsel.</p>
         </div>
         <div class="feature">
-          <h4>Super Mudah Diubah</h4>
-          <p>Cukup edit satu daftar di file <code>app.js</code> untuk menambah link sebanyak apa pun.</p>
+          <h4>Atur Link di app.js</h4>
+          <p>Cukup edit satu file <code>app.js</code> untuk menambah link website tujuan maupun akun social media.</p>
         </div>
       </div>
     </section>
@@ -131,23 +1338,30 @@
     <!-- FAQ -->
     <section id="faq">
       <div class="section-header">
-        <span class="section-ribbon faq">CH.03 · PANDUAN</span>
+        <span class="section-ribbon faq">CH.04 · PANDUAN</span>
         <h2>Pertanyaan Umum</h2>
-        <p>Panduan singkat penggunaan dan pengelolaan portal.</p>
+        <p>Panduan singkat pengelolaan link dan proteksi portal.</p>
       </div>
 
       <div class="faq-list">
         <details class="faq-item" open>
-          <summary>Bagaimana cara menambah link baru?</summary>
+          <summary>Bagaimana cara menambah link website tujuan?</summary>
           <div class="faq-body">
-            Buka file <code>app.js</code> di GitHub, lalu tambahkan blok baru di dalam <code>DAFTAR_LAYANAN</code>. Tombol, kartu, dan jumlah layanan otomatis bertambah.
+            Buka file <code>app.js</code>, lalu tambahkan blok baru di dalam <code>DAFTAR_LAYANAN</code>. Tombol utama, kartu layanan, dan jumlah layanan otomatis bertambah.
           </div>
         </details>
 
         <details class="faq-item">
-          <summary>Apakah warna tombolnya bisa diganti?</summary>
+          <summary>Di mana tempat mengubah akun TikTok dan social media lain?</summary>
           <div class="faq-body">
-            Bisa! Pada bagian <code>warna</code> di setiap item, pilih salah satu dari <code>"pink"</code>, <code>"cyan"</code>, atau <code>"emerald"</code>.
+            Cukup ubah bagian <code>SOSIAL_MEDIA</code> di dalam file <code>app.js</code>. Isi username, link akun, serta keterangan tiap platform.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Kapan layar blokir "Website yang kamu curi diblokir" aktif penuh?</summary>
+          <div class="faq-body">
+            Tambahkan domain resmi kamu ke dalam <code>ALLOWED_DOMAINS</code> di file <code>app.js</code>. Setelah itu, siapa pun yang membuka atau menyalin website di domain lain akan langsung terkunci penuh.
           </div>
         </details>
       </div>
@@ -162,14 +1376,14 @@
   <div class="dock-wrap">
     <nav class="dock" aria-label="Navigasi Aplikasi">
       <a href="#beranda" class="active">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
           <polyline points="9 22 9 12 15 12 15 22"></polyline>
         </svg>
         <span>Beranda</span>
       </a>
       <a href="#layanan">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="3" y="3" width="7" height="7" rx="1"></rect>
           <rect x="14" y="3" width="7" height="7" rx="1"></rect>
           <rect x="14" y="14" width="7" height="7" rx="1"></rect>
@@ -177,14 +1391,24 @@
         </svg>
         <span>Layanan</span>
       </a>
+      <a href="#sosmed">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+        </svg>
+        <span>Sosmed</span>
+      </a>
       <a href="#keunggulan">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
         </svg>
         <span>Fitur</span>
       </a>
       <a href="#faq">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="10"></circle>
           <line x1="12" y1="16" x2="12" y2="12"></line>
           <line x1="12" y1="8" x2="12.01" y2="8"></line>
@@ -194,12 +1418,31 @@
     </nav>
   </div>
 
-  <!-- Pesan Peringatan Proteksi (muncul otomatis jika diblokir) -->
-  <div id="block-overlay" class="block-overlay" hidden>
+  <!-- ================================================================
+       LAYAR ERROR / BLOKIR FULL MANGA (muncul otomatis jika dicuri)
+       ================================================================ -->
+  <div id="block-overlay" class="block-overlay" hidden role="alertdialog" aria-modal="true" aria-labelledby="block-title">
+    <div class="block-speedlines" aria-hidden="true"></div>
     <div class="block-card">
-      <div class="block-icon">!</div>
-      <h2>Website yang kamu curi diblokir</h2>
-      <p>Akses atau penyalinan kode halaman ini tidak diizinkan.</p>
+      <div class="block-stamp">ERROR 403 &middot; DIBLOKIR!</div>
+      <div class="block-logo-mini">
+        <img
+          src="https://wsrv.nl/?url=https%3A%2F%2Fcdn.imagetourls.com%2Fuploads%2FtyImg%2FKq5zCEYZ.jpg&w=128&h=128&fit=cover&mask=circle&output=png"
+          alt="Logo JIRUN OFFICIAL"
+          onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://cdn.imagetourls.com/uploads/tyImg/Kq5zCEYZ.jpg';}">
+      </div>
+      <div class="block-icon" aria-hidden="true">!</div>
+      <h2 id="block-title">Website yang kamu curi diblokir!</h2>
+      <p id="block-reason" class="block-desc">Akses ilegal atau penyalinan kode halaman resmi <strong>JIRUN OFFICIAL</strong> terdeteksi. Anda sedang dialihkan...</p>
+
+      <div class="block-meta">
+        <div><span>Status</span><strong id="block-status">ACCESS DENIED (403)</strong></div>
+        <div><span>Sumber</span><strong id="block-host">Domain Tidak Dikenal</strong></div>
+        <div><span>Pemilik Sah</span><strong>JIRUN OFFICIAL</strong></div>
+      </div>
+
+      <button type="button" id="block-close-btn" class="block-btn" hidden>Kembali ke Halaman</button>
+      <p class="block-foot">Gunakan hanya portal &amp; akun resmi <strong>@jirunofficial</strong>.</p>
     </div>
   </div>
 
