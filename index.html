@@ -3,35 +3,56 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0a0814">
+  <meta name="theme-color" content="#ffde59">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>JIRUN OFFICIAL</title>
 
-  <link rel="icon" type="image/jpeg" href="https://e.top4top.io/p_4007l76je0.jpg">
-  <link rel="apple-touch-icon" href="https://e.top4top.io/p_4007l76je0.jpg">
-
+  <link rel="dns-prefetch" href="https://wsrv.nl">
+  <link rel="preconnect" href="https://wsrv.nl">
+  <link rel="dns-prefetch" href="https://cdn.imagetourls.com">
+  <link rel="preconnect" href="https://cdn.imagetourls.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Foto website atas (tab browser) bulat transparan -->
+  <link id="favicon" rel="icon" type="image/png" href="https://wsrv.nl/?url=https%3A%2F%2Fcdn.imagetourls.com%2Fuploads%2FtyImg%2FKq5zCEYZ.jpg&w=128&h=128&fit=cover&mask=circle&output=png">
+  <script>
+    try {
+      var cachedFav = localStorage.getItem('jo_fav_Kq5zCEYZ_circle');
+      if (cachedFav) {
+        var f = document.getElementById('favicon');
+        if (f) { f.type = 'image/png'; f.href = cachedFav; }
+      }
+    } catch (_) {}
+  </script>
+  <link rel="apple-touch-icon" href="https://cdn.imagetourls.com/uploads/tyImg/Kq5zCEYZ.jpg">
+  <link rel="preload" as="image" href="https://wsrv.nl/?url=https%3A%2F%2Fcdn.imagetourls.com%2Fuploads%2FtyImg%2FKq5zCEYZ.jpg&w=128&h=128&fit=cover&mask=circle&output=png" fetchpriority="high">
 
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div class="aurora-wrap"><div class="aurora"></div></div>
-  <div class="noise"></div>
+  <div class="halftone-bg" aria-hidden="true"></div>
+  <div class="speedlines-bg" aria-hidden="true"></div>
 
-  <!-- Floating Pill Navbar -->
+  <!-- Navbar Komik -->
   <div class="nav-shell">
     <header class="navbar">
       <a href="#beranda" class="brand">
-        <img src="https://e.top4top.io/p_4007l76je0.jpg" alt="Logo JIRUN OFFICIAL">
+        <img
+          src="https://wsrv.nl/?url=https%3A%2F%2Fcdn.imagetourls.com%2Fuploads%2FtyImg%2FKq5zCEYZ.jpg&w=128&h=128&fit=cover&mask=circle&output=png"
+          alt="Logo JIRUN OFFICIAL"
+          loading="eager"
+          decoding="sync"
+          fetchpriority="high"
+          onerror="if(!this.dataset.fb){this.dataset.fb='1';var d='https://cdn.imagetourls.com/uploads/tyImg/Kq5zCEYZ.jpg';this.src=d;var f=document.getElementById('favicon');if(f){f.type='image/jpeg';f.href=d;}}">
         <span>JIRUN OFFICIAL</span>
       </a>
 
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Menu Utama">
         <a href="#beranda">Beranda</a>
         <a href="#layanan">Layanan</a>
         <a href="#keunggulan">Keunggulan</a>
@@ -46,19 +67,25 @@
   </div>
 
   <main class="container">
-    <!-- Hero -->
+    <!-- Hero Manga Cover -->
     <section id="beranda" class="hero">
       <div class="hero-badge">
-        <span class="hero-badge-dot">NEW</span>
+        <span class="hero-badge-dot">NEW!</span>
         <span>Portal Resmi JIRUN OFFICIAL</span>
       </div>
 
       <div class="hero-logo-box">
-        <img src="https://e.top4top.io/p_4007l76je0.jpg" alt="Logo JIRUN OFFICIAL">
+        <img
+          src="https://wsrv.nl/?url=https%3A%2F%2Fcdn.imagetourls.com%2Fuploads%2FtyImg%2FKq5zCEYZ.jpg&w=128&h=128&fit=cover&mask=circle&output=png"
+          alt="Logo JIRUN OFFICIAL"
+          loading="eager"
+          decoding="sync"
+          fetchpriority="high"
+          onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://cdn.imagetourls.com/uploads/tyImg/Kq5zCEYZ.jpg';}">
       </div>
 
-      <h1>Akses Lebih Simpel.<br>Tampilan Lebih Menyala.</h1>
-      <p>Satu halaman bersih, modern, dan penuh energi untuk langsung membuka layanan utama pilihan Anda di browser maupun APK.</p>
+      <h1>Akses Lebih Simpel.<br><span>Tampilan Lebih Menyala!</span></h1>
+      <p class="hero-bubble">Satu halaman bersih, tegas bergaya manga, dan penuh energi untuk langsung membuka layanan utama pilihan Anda di browser maupun APK.</p>
 
       <div class="launcher-box">
         <div class="launcher-label">
@@ -72,18 +99,23 @@
     <!-- Bento Layanan -->
     <section id="layanan">
       <div class="section-header">
+        <span class="section-ribbon">CH.01 · MENU UTAMA</span>
         <h2>Layanan Utama</h2>
-        <p>Tampilan modern dengan warna kontras tinggi agar setiap menu mudah dikenali dan nyaman ditekan.</p>
+        <p>Tampilan komik dengan kontras tinggi agar setiap menu mudah dikenali dan nyaman ditekan.</p>
       </div>
       <div class="bento-access" id="cards-container"></div>
     </section>
 
     <!-- Feature Strip -->
     <section id="keunggulan">
+      <div class="section-header">
+        <span class="section-ribbon alt">CH.02 · KEUNGGULAN</span>
+        <h2>Kenapa Pakai Portal Ini?</h2>
+      </div>
       <div class="features">
         <div class="feature">
-          <h4>Warna Lebih Hidup</h4>
-          <p>Gradasi neon lembut dan kontras tajam yang membuat aplikasi langsung menonjol.</p>
+          <h4>Gaya Manga Hidup</h4>
+          <p>Garis tinta tegas, pola halftone, dan aksen warna kontras yang langsung menonjol.</p>
         </div>
         <div class="feature">
           <h4>Siap untuk APK</h4>
@@ -99,6 +131,7 @@
     <!-- FAQ -->
     <section id="faq">
       <div class="section-header">
+        <span class="section-ribbon faq">CH.03 · PANDUAN</span>
         <h2>Pertanyaan Umum</h2>
         <p>Panduan singkat penggunaan dan pengelolaan portal.</p>
       </div>
@@ -125,18 +158,18 @@
     </footer>
   </main>
 
-  <!-- Floating Pill Dock (Mobile / APK) -->
+  <!-- Floating Comic Dock (Mobile / APK) -->
   <div class="dock-wrap">
     <nav class="dock" aria-label="Navigasi Aplikasi">
       <a href="#beranda" class="active">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
           <polyline points="9 22 9 12 15 12 15 22"></polyline>
         </svg>
         <span>Beranda</span>
       </a>
       <a href="#layanan">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="3" y="3" width="7" height="7" rx="1"></rect>
           <rect x="14" y="3" width="7" height="7" rx="1"></rect>
           <rect x="14" y="14" width="7" height="7" rx="1"></rect>
@@ -145,13 +178,13 @@
         <span>Layanan</span>
       </a>
       <a href="#keunggulan">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
         </svg>
         <span>Fitur</span>
       </a>
       <a href="#faq">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="10"></circle>
           <line x1="12" y1="16" x2="12" y2="12"></line>
           <line x1="12" y1="8" x2="12.01" y2="8"></line>
